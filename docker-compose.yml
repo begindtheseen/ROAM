@@ -1,0 +1,69 @@
+# ROAM stack
+#
+#   Tesla vehicle ──mTLS WebSocket :443──▶ fleet-telemetry ──MQTT──▶ mosquitto ──▶ roam ──signed webhook──▶ Grok
+#                                                                                   │
+#                                                     tesla-http-proxy ◀────────────┘ (signed Fleet API calls)
+#
+# Only fleet-telemetry is published to the internet. It must terminate TLS
+# itself (mutual TLS: the car presents a Tesla-issued client certificate), so
+# put it on a raw TCP port: no HTTP load balancer or TLS-terminating proxy
+# in front of it.
+
+services:
+  fleet-telemetry:
+    image: tesla/fleet-telemetry:${FLEET_TELEMETRY_TAG:-latest} # pin a release tag in production
+    restart: unless-stopped
+    command: ["-config=/etc/fleet-telemetry/config.json"]
+    ports:
+      - "443:443"
+    volumes:
+      - ./infra/fleet-telemetry/config.json:/etc/fleet-telemetry/config.json:ro
+      - ./infra/certs/server.fullchain.crt:/etc/fleet-telemetry/certs/server.fullchain.crt:ro
+      - ./infra/certs/server.key:/etc/fleet-telemetry/certs/server.key:ro
+    depends_on:
+      - mosquitto
+
+  mosquitto:
+    image: eclipse-mosquitto:2
+    restart: unless-stopped
+    volumes:
+      - ./infra/mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+
+  tesla-http-proxy:
+    image: tesla/vehicle-command:${VEHICLE_COMMAND_TAG:-latest}
+    restart: unless-stopped
+    command:
+      - -tls-key=/config/proxy.key
+      - -cert=/config/proxy.crt
+      - -key-file=/config/tesla-private-key.pem
+      - -host=0.0.0.0
+      - -port=4443
+    volumes:
+      - ./infra/certs/proxy.key:/config/proxy.key:ro
+      - ./infra/certs/proxy.crt:/config/proxy.crt:ro
+      - ./infra/certs/tesla-private-key.pem:/config/tesla-private-key.pem:ro
+
+  roam:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      MQTT_URL: mqtt://mosquitto:1883
+      MQTT_TOPIC_BASE: telemetry
+      TESLA_COMMAND_PROXY_URL: https://tesla-http-proxy:4443
+      NODE_EXTRA_CA_CERTS: /certs/ca.crt
+      TELEMETRY_CA_PATH: /certs/ca.crt
+      TESLA_PUBLIC_KEY_PATH: /certs/com.tesla.3p.public-key.pem
+      DATA_DIR: /data
+    ports:
+      - "127.0.0.1:8080:8080" # admin API: keep private, or front it with an authenticated reverse proxy
+    volumes:
+      - ./infra/certs/ca.crt:/certs/ca.crt:ro
+      - ./infra/certs/com.tesla.3p.public-key.pem:/certs/com.tesla.3p.public-key.pem:ro
+      - roam-data:/data
+    depends_on:
+      - mosquitto
+      - tesla-http-proxy
+
+volumes:
+  roam-data:

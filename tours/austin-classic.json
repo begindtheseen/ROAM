@@ -1,0 +1,241 @@
+{
+  "id": "austin-classic",
+  "name": "Austin Classic: Capitol to Congress Bridge",
+  "city": "Austin, TX",
+  "description": "A self-driving loop through Austin's landmarks: the Capitol, Treaty Oak, Mount Bonnell, Barton Springs, South Congress and ACL Live. About 2 hours with short stops.",
+  "persona": {
+    "name": "ROAM",
+    "style": "Warm, witty Austin local riding shotgun. Conversational, never reads a list. Short sentences that work out loud. Mention one vivid detail the driver can actually see. Never tell the driver to look away from the road for long; say 'on your left' or 'up ahead' instead."
+  },
+  "defaults": {
+    "radiusM": 75,
+    "trigger": "approach"
+  },
+  "intro": {
+    "narration": {
+      "prompt": "Welcome the driver to the ROAM Austin Classic tour. Explain in one breath that you'll narrate as each landmark comes up and route them to the next stop automatically. Set an easygoing, fun tone.",
+      "facts": [
+        "The tour has six stops and passes a couple of extra sights on the way.",
+        "Austin calls itself the Live Music Capital of the World, a slogan the city adopted in 1991."
+      ],
+      "targetSeconds": 30
+    },
+    "music": {
+      "action": "play",
+      "title": "Deep in the Heart of Texas",
+      "query": "Deep in the Heart of Texas",
+      "mood": "upbeat, playful",
+      "timing": "under_narration"
+    }
+  },
+  "stops": [
+    {
+      "id": "texas-capitol",
+      "name": "Texas State Capitol",
+      "address": "1100 Congress Ave, Austin, TX 78701",
+      "lat": 30.27472,
+      "lon": -97.74035,
+      "radiusM": 150,
+      "narration": {
+        "prompt": "The Capitol is the anchor of downtown. Lean into the 'everything is bigger in Texas' angle with the height comparison, then the land-for-a-building trade.",
+        "facts": [
+          "Completed in 1888.",
+          "Built from 'sunset red' granite quarried at Granite Mountain near Marble Falls.",
+          "It is taller than the U.S. Capitol in Washington: about 302 feet versus 288.",
+          "Texas paid for it with about 3 million acres of Panhandle land, which became the XIT Ranch.",
+          "The Goddess of Liberty on top of the dome is an aluminum replica installed in 1986; the original zinc statue is in the Bullock Museum."
+        ],
+        "targetSeconds": 60
+      },
+      "suggestedVisitMinutes": 20
+    },
+    {
+      "id": "treaty-oak",
+      "name": "Treaty Oak",
+      "address": "503 Baylor St, Austin, TX 78703",
+      "lat": 30.2712,
+      "lon": -97.7552,
+      "radiusM": 60,
+      "narration": {
+        "prompt": "A survival story. Start with the legend (and say it is a legend), then the 1989 poisoning and how the city rallied to save it.",
+        "facts": [
+          "The last survivor of the Council Oaks, a grove of fourteen trees; it is estimated to be around 500 years old.",
+          "Legend says Stephen F. Austin signed a boundary treaty with Native American tribes beneath it. There is no record that this actually happened.",
+          "In 1927 the American Forestry Association named it to its Hall of Fame as one of the most perfect tree specimens in North America.",
+          "In 1989 a vandal poisoned it with a powerful herbicide. The tree survived, though it lost much of its canopy, and the man responsible was convicted."
+        ],
+        "targetSeconds": 50
+      },
+      "music": {
+        "action": "play",
+        "title": "Pancho and Lefty",
+        "artist": "Townes Van Zandt",
+        "query": "Townes Van Zandt Pancho and Lefty",
+        "mood": "reflective Texas songwriter",
+        "intro": "A Texas legend for a Texas legend.",
+        "timing": "after_narration"
+      },
+      "suggestedVisitMinutes": 10
+    },
+    {
+      "id": "mount-bonnell",
+      "name": "Mount Bonnell",
+      "address": "3800 Mount Bonnell Rd, Austin, TX 78731",
+      "lat": 30.321,
+      "lon": -97.7733,
+      "radiusM": 120,
+      "narration": {
+        "prompt": "Build anticipation for the view from the top. Encourage a short walk up the steps if they have ten minutes; describe what they'll see.",
+        "facts": [
+          "One of the highest points in Austin, about 775 feet above sea level.",
+          "Roughly a hundred stone steps lead from the road to the summit.",
+          "It overlooks Lake Austin, a dammed stretch of the Colorado River, and you can see the Pennybacker Bridge on Loop 360 to the northwest.",
+          "It is named for George Bonnell, a figure from the Republic of Texas era."
+        ],
+        "targetSeconds": 50
+      },
+      "music": {
+        "action": "play",
+        "title": "Your Hand in Mine",
+        "artist": "Explosions in the Sky",
+        "query": "Explosions in the Sky Your Hand in Mine",
+        "mood": "cinematic, wide-open",
+        "intro": "An Austin band that sounds exactly like this view.",
+        "timing": "after_narration"
+      },
+      "suggestedVisitMinutes": 15
+    },
+    {
+      "id": "barton-springs",
+      "name": "Barton Springs Pool & Zilker Park",
+      "address": "2201 William Barton Dr, Austin, TX 78746",
+      "lat": 30.2639,
+      "lon": -97.7712,
+      "radiusM": 120,
+      "narration": {
+        "prompt": "Austin's favorite swimming hole. The year-round temperature is the hook; the salamander is the surprise.",
+        "facts": [
+          "The pool is fed by springs from the Edwards Aquifer and stays around 68 to 70 degrees Fahrenheit all year.",
+          "It covers about three acres.",
+          "It is home to the endangered Barton Springs salamander, which lives nowhere else on Earth.",
+          "Zilker Park next door covers about 350 acres and hosts the Austin City Limits Music Festival every fall."
+        ],
+        "targetSeconds": 50
+      },
+      "music": {
+        "action": "play",
+        "title": "The Underdog",
+        "artist": "Spoon",
+        "query": "Spoon The Underdog",
+        "mood": "sunny indie rock",
+        "intro": "Spoon, straight out of Austin.",
+        "timing": "after_narration"
+      },
+      "suggestedVisitMinutes": 20
+    },
+    {
+      "id": "south-congress",
+      "name": "South Congress & the 'i love you so much' wall",
+      "address": "1300 S Congress Ave, Austin, TX 78704",
+      "lat": 30.2509,
+      "lon": -97.7489,
+      "radiusM": 90,
+      "narration": {
+        "prompt": "SoCo is Austin's shopping-and-people-watching strip. Point out the famous wall, then the view of the Capitol straight up the avenue.",
+        "facts": [
+          "The 'i love you so much' message on the side of Jo's Coffee was spray-painted by musician Amy Cook in 2010 as a love note, and became one of Austin's most photographed walls.",
+          "Looking north up South Congress you get a straight-line view of the Capitol dome.",
+          "The Continental Club, at 1315 South Congress, has been a live music landmark since the 1950s."
+        ],
+        "targetSeconds": 45
+      },
+      "music": {
+        "action": "play",
+        "title": "Bright Lights",
+        "artist": "Gary Clark Jr.",
+        "query": "Gary Clark Jr. Bright Lights",
+        "mood": "gritty Austin blues-rock",
+        "intro": "Gary Clark Jr. came up playing clubs on this side of town.",
+        "timing": "after_narration"
+      },
+      "suggestedVisitMinutes": 30
+    },
+    {
+      "id": "acl-live",
+      "name": "ACL Live at the Moody Theater & Willie Nelson statue",
+      "address": "310 W Willie Nelson Blvd, Austin, TX 78701",
+      "lat": 30.2653,
+      "lon": -97.7471,
+      "radiusM": 80,
+      "narration": {
+        "prompt": "The music finale. Tie Austin City Limits to Willie, point out the statue at the corner, then hand off to the song.",
+        "facts": [
+          "Austin City Limits is the longest-running music program in American television history; the pilot was taped in 1974 with Willie Nelson.",
+          "The show moved from the University of Texas's Studio 6A to the Moody Theater in 2011.",
+          "Second Street out front was renamed Willie Nelson Boulevard in 2010, and an eight-foot bronze statue of Willie was unveiled here in 2012."
+        ],
+        "targetSeconds": 50
+      },
+      "music": {
+        "action": "play",
+        "title": "On the Road Again",
+        "artist": "Willie Nelson",
+        "query": "Willie Nelson On the Road Again",
+        "mood": "joyful finale",
+        "intro": "There's only one way to end this.",
+        "timing": "after_narration"
+      },
+      "suggestedVisitMinutes": 10
+    }
+  ],
+  "driveBys": [
+    {
+      "id": "srv-statue",
+      "name": "Stevie Ray Vaughan statue",
+      "lat": 30.2628,
+      "lon": -97.7506,
+      "radiusM": 250,
+      "narration": {
+        "prompt": "Quick aside: the statue is on the lakeshore at Auditorium Shores. Keep it to two or three sentences.",
+        "facts": [
+          "Texas blues guitarist Stevie Ray Vaughan died in a helicopter crash in 1990.",
+          "His bronze statue was unveiled on Auditorium Shores in 1993."
+        ],
+        "targetSeconds": 20
+      },
+      "music": {
+        "action": "play",
+        "title": "Pride and Joy",
+        "artist": "Stevie Ray Vaughan",
+        "query": "Stevie Ray Vaughan Pride and Joy",
+        "timing": "after_narration"
+      }
+    },
+    {
+      "id": "congress-bridge",
+      "name": "Ann W. Richards Congress Avenue Bridge",
+      "lat": 30.2616,
+      "lon": -97.7452,
+      "radiusM": 120,
+      "narration": {
+        "prompt": "Quick aside while crossing the bridge: the bats. If it is near sunset between March and October, suggest coming back to watch them emerge.",
+        "facts": [
+          "Up to about 1.5 million Mexican free-tailed bats live under the bridge, roughly March through October, making it the largest urban bat colony in North America.",
+          "They moved in after a 1980 renovation left crevices under the deck that are perfect for roosting.",
+          "They pour out around sunset and eat thousands of pounds of insects a night.",
+          "The bridge is named for former Texas governor Ann Richards."
+        ],
+        "targetSeconds": 25
+      }
+    }
+  ],
+  "finale": {
+    "narration": {
+      "prompt": "Wrap up the tour: thank the driver, recap the stops in one sentence, and suggest Rainey Street or a show at ACL Live if they want to keep the night going. Do not navigate anywhere new.",
+      "facts": [
+        "Rainey Street, a few blocks east, is a row of old bungalows turned into bars."
+      ],
+      "targetSeconds": 30
+    }
+  }
+}
