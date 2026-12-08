@@ -1,0 +1,27 @@
+{
+  "name": "roam",
+  "version": "0.1.0",
+  "description": "ROAM: live Tesla Fleet Telemetry geofencing that drives a Grok-narrated tour of Austin",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node src/index.ts",
+    "dev": "node --watch src/index.ts",
+    "cli": "node src/cli.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test 'test/**/*.test.ts'",
+    "check": "npm run typecheck && npm test"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "mqtt": "^5.17.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  }
+}

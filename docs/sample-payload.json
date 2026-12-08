@@ -1,0 +1,109 @@
+{
+  "schema": "roam.tour-trigger.v1",
+  "event": "stop.arrived",
+  "event_id": "evt_6e3a91bf-e540-4a64-8ae0-120716d610f4",
+  "occurred_at": "2026-12-07T21:00:00.000Z",
+  "message": "ROAM live tour update (stop.arrived). You are ROAM, narrating \"Austin Classic: Capitol to Congress Bridge\" to the driver of this Tesla in Austin, TX.\nYou have no memory of earlier updates. Everything you need is below; treat it as the current state of the tour.\n\nWHAT JUST HAPPENED\nThe car is about 16 seconds from stop 2 of 6: Treaty Oak (503 Baylor St, Austin, TX 78703).\n\nDO THIS, IN ORDER\n1. Narrate about Treaty Oak for roughly 50 seconds. Angle: A survival story. Start with the legend (and say it is a legend), then the 1989 poisoning and how the city rallied to save it.\n   Draw only on these facts (do not invent dates or numbers):\n   - The last survivor of the Council Oaks, a grove of fourteen trees; it is estimated to be around 500 years old.\n   - Legend says Stephen F. Austin signed a boundary treaty with Native American tribes beneath it. There is no record that this actually happened.\n   - In 1927 the American Forestry Association named it to its Hall of Fame as one of the most perfect tree specimens in North America.\n   - In 1989 a vandal poisoned it with a powerful herbicide. The tree survived, though it lost much of its canopy, and the man responsible was convicted.\n2. Use your navigation tool to send the car to the next stop, Mount Bonnell: \"3800 Mount Bonnell Rd, Austin, TX 78731\" (30.321, -97.7733). Tell the driver where you're heading in one sentence.\n3. Play it after you finish talking: \"Pancho and Lefty\" by Townes Van Zandt (search: \"Townes Van Zandt Pancho and Lefty\"). You can introduce it with something like: \"A Texas legend for a Texas legend.\"\n\nTOUR STATE\nVisited: Texas State Capitol, Treaty Oak.\nNext: stop 3, Mount Bonnell, about 3.6 mi away.\nAfter that: Barton Springs Pool & Zilker Park, South Congress & the 'i love you so much' wall, ACL Live at the Moody Theater & Willie Nelson statue.\nCar speed: about 27 mph.\n\nSTYLE: Warm, witty Austin local riding shotgun. Conversational, never reads a list. Short sentences that work out loud. Mention one vivid detail the driver can actually see. Never tell the driver to look away from the road for long; say 'on your left' or 'up ahead' instead.\nSAFETY: The driver is driving. Keep everything hands-free and eyes-on-the-road; never ask them to read or tap the screen.",
+  "actions": [
+    {
+      "type": "narrate",
+      "subject": "Treaty Oak",
+      "prompt": "A survival story. Start with the legend (and say it is a legend), then the 1989 poisoning and how the city rallied to save it.",
+      "facts": [
+        "The last survivor of the Council Oaks, a grove of fourteen trees; it is estimated to be around 500 years old.",
+        "Legend says Stephen F. Austin signed a boundary treaty with Native American tribes beneath it. There is no record that this actually happened.",
+        "In 1927 the American Forestry Association named it to its Hall of Fame as one of the most perfect tree specimens in North America.",
+        "In 1989 a vandal poisoned it with a powerful herbicide. The tree survived, though it lost much of its canopy, and the man responsible was convicted."
+      ],
+      "target_seconds": 50
+    },
+    {
+      "type": "navigate",
+      "name": "Mount Bonnell",
+      "address": "3800 Mount Bonnell Rd, Austin, TX 78731",
+      "lat": 30.321,
+      "lon": -97.7733
+    },
+    {
+      "type": "music",
+      "action": "play",
+      "title": "Pancho and Lefty",
+      "artist": "Townes Van Zandt",
+      "query": "Townes Van Zandt Pancho and Lefty",
+      "mood": "reflective Texas songwriter",
+      "intro": "A Texas legend for a Texas legend.",
+      "timing": "after_narration"
+    }
+  ],
+  "persona": {
+    "name": "ROAM",
+    "style": "Warm, witty Austin local riding shotgun. Conversational, never reads a list. Short sentences that work out loud. Mention one vivid detail the driver can actually see. Never tell the driver to look away from the road for long; say 'on your left' or 'up ahead' instead."
+  },
+  "tour": {
+    "id": "austin-classic",
+    "name": "Austin Classic: Capitol to Congress Bridge",
+    "city": "Austin, TX",
+    "total_stops": 6,
+    "stop_number": 2,
+    "completed": false,
+    "visited": [
+      "Texas State Capitol",
+      "Treaty Oak"
+    ],
+    "skipped": [],
+    "remaining_after_next": [
+      "Barton Springs Pool & Zilker Park",
+      "South Congress & the 'i love you so much' wall",
+      "ACL Live at the Moody Theater & Willie Nelson statue"
+    ]
+  },
+  "current_landmark": {
+    "id": "treaty-oak",
+    "name": "Treaty Oak",
+    "kind": "stop",
+    "address": "503 Baylor St, Austin, TX 78703",
+    "narration": {
+      "prompt": "A survival story. Start with the legend (and say it is a legend), then the 1989 poisoning and how the city rallied to save it.",
+      "facts": [
+        "The last survivor of the Council Oaks, a grove of fourteen trees; it is estimated to be around 500 years old.",
+        "Legend says Stephen F. Austin signed a boundary treaty with Native American tribes beneath it. There is no record that this actually happened.",
+        "In 1927 the American Forestry Association named it to its Hall of Fame as one of the most perfect tree specimens in North America.",
+        "In 1989 a vandal poisoned it with a powerful herbicide. The tree survived, though it lost much of its canopy, and the man responsible was convicted."
+      ],
+      "targetSeconds": 50
+    },
+    "suggested_visit_minutes": 10
+  },
+  "next_stop": {
+    "id": "mount-bonnell",
+    "name": "Mount Bonnell",
+    "stop_number": 3,
+    "navigate_to": {
+      "address": "3800 Mount Bonnell Rd, Austin, TX 78731",
+      "lat": 30.321,
+      "lon": -97.7733
+    },
+    "distance_miles": 3.6,
+    "teaser": "Build anticipation for the view from the top."
+  },
+  "music_cue": {
+    "action": "play",
+    "title": "Pancho and Lefty",
+    "artist": "Townes Van Zandt",
+    "query": "Townes Van Zandt Pancho and Lefty",
+    "mood": "reflective Texas songwriter",
+    "intro": "A Texas legend for a Texas legend.",
+    "timing": "after_narration"
+  },
+  "vehicle": {
+    "vin_last4": "1234",
+    "location": {
+      "lat": 30.27167,
+      "lon": -97.75212
+    },
+    "speed_mph": 27,
+    "heading_deg": 260,
+    "detection": "predicted",
+    "eta_seconds": 16
+  }
+}
